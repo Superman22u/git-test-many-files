@@ -13,29 +13,34 @@ public class FolderAndFileCreator {
 
 	public static void main(String[] args) {
 
-		if (args.length < 2) {
+		if (args.length < 5) {
 			System.out.println(
-					"not enough arguments provided, argument 1 how many folders, argument 2 how many files per folder");
+					"not enough arguments provided, argument 1 how many folders, argument 5 how many files per folder");
 			System.exit(20);
 		}
 
-		int folderCount = Integer.parseInt(args[0]);
-		int fileCount = Integer.parseInt(args[1]);
+		String nameForRoot = args[0];
+		String nameForFolder = args[1];
+		String nameForFile = args[2];
+		int folderCount = Integer.parseInt(args[3]);
+		int fileCount = Integer.parseInt(args[4]);
 
 		try {
-			File root = new File("folderall");
+			File root = new File(nameForRoot);
 			if (!root.exists()) {
 				root.mkdir();
 			}
-			for (int i = 0; i <= folderCount; i++) {
-				File folder = new File(root.getAbsolutePath() + "/folder" + i);
+			for (int i = 1; i <= folderCount; i++) {
+				File folder = new File(root.getAbsolutePath() + "/" + nameForFolder + i);
 				if (!folder.exists()) {
 					folder.mkdir();
 					LOG.info("folder: " + folder.getAbsolutePath() + " created.");
 				}
 
-				for (int j = 0; j <= fileCount; j++) {
-					File file = new File(folder.getAbsolutePath() + "/file" + j + ".txt");
+				int fileStart = i * 100;
+				for (int j = 1; j <= fileCount; j++) {
+					int fileName = fileStart + j;
+					File file = new File(folder.getAbsolutePath() + "/" + nameForFile + fileName + ".txt");
 					if (!file.exists()) {
 						file.createNewFile();
 						LOG.info("file: " + file.getAbsolutePath() + " created.");
@@ -44,9 +49,7 @@ public class FolderAndFileCreator {
 						BufferedWriter br = new BufferedWriter(fw);
 
 						StringBuffer sb = new StringBuffer();
-						for (int k = 0; k < j + 5; k++) {
-							sb.append(j);
-						}
+						sb.append(fileName);
 						br.write(sb.toString());
 
 						br.flush();
